@@ -1,0 +1,325 @@
+{
+  "info": {
+    "name": "Film Festival Submission Portal",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Filmmaker Profiles",
+      "item": [
+        {
+          "name": "Create Filmmaker Profile (Mira Sen)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Mira Sen\",\n  \"email\": \"mira@example.test\",\n  \"bio\": \"Independent documentary filmmaker\",\n  \"genreTags\": [\"documentary\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/profiles",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiles"]
+            }
+          }
+        },
+        {
+          "name": "List All Profiles",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/profiles",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiles"]
+            }
+          }
+        },
+        {
+          "name": "Get Profile by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/profiles/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiles", "1"]
+            }
+          }
+        },
+        {
+          "name": "Replace Profile (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Mira Sen\",\n  \"email\": \"mira@example.test\",\n  \"bio\": \"Independent documentary and essay filmmaker\",\n  \"genreTags\": [\"documentary\", \"essay\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/profiles/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiles", "1"]
+            }
+          }
+        },
+        {
+          "name": "Patch Profile (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bio\": \"Award-winning independent documentary filmmaker\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/profiles/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiles", "1"]
+            }
+          }
+        },
+        {
+          "name": "Search Profiles by Tag (Mixed Case)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/profiles/search?tag=DoCuMeNtArY",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiles", "search"],
+              "query": [
+                {
+                  "key": "tag",
+                  "value": "DoCuMeNtArY"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Film Entries",
+      "item": [
+        {
+          "name": "Create Film Entry (Night Market)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Night Market\",\n  \"synopsis\": \"Short documentary about an evening market\",\n  \"tags\": [\"short-film\"],\n  \"filmmakerId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/listings",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "listings"]
+            }
+          }
+        },
+        {
+          "name": "List All Film Entries",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/listings",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "listings"]
+            }
+          }
+        },
+        {
+          "name": "Get Film Entry by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "listings", "1"]
+            }
+          }
+        },
+        {
+          "name": "Replace Film Entry (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Night Market (Director's Cut)\",\n  \"synopsis\": \"Extended short documentary about an evening market\",\n  \"tags\": [\"short-film\", \"documentary\"],\n  \"filmmakerId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "listings", "1"]
+            }
+          }
+        },
+        {
+          "name": "Patch Film Entry (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"synopsis\": \"Updated synopsis via PATCH\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "listings", "1"]
+            }
+          }
+        },
+        {
+          "name": "Search Film Entries by Tag (Mixed Case)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/search?tag=SHORT-FILM",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "listings", "search"],
+              "query": [
+                {
+                  "key": "tag",
+                  "value": "SHORT-FILM"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Film Entries by Owner",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/by-owner/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "listings", "by-owner", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Error & Edge Cases",
+      "item": [
+        {
+          "name": "Duplicate Email (409 Conflict)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Another Mira\",\n  \"email\": \"MIRA@example.test\",\n  \"bio\": \"Duplicate email test\",\n  \"genreTags\": [\"drama\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/profiles",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiles"]
+            }
+          }
+        },
+        {
+          "name": "Invalid Profile Input (400 Bad Request)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"email\": \"not-an-email\",\n  \"bio\": \"\",\n  \"genreTags\": []\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/profiles",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiles"]
+            }
+          }
+        },
+        {
+          "name": "Missing Profile (404 Not Found)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/profiles/9999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiles", "9999"]
+            }
+          }
+        },
+        {
+          "name": "Unknown Owner Listings (404 Not Found)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/by-owner/9999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "listings", "by-owner", "9999"]
+            }
+          }
+        },
+        {
+          "name": "Search With No Matches (200 Empty Array)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/search?tag=nonexistent-tag",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "listings", "search"],
+              "query": [
+                {
+                  "key": "tag",
+                  "value": "nonexistent-tag"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
